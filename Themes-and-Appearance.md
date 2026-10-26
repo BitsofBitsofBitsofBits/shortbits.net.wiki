@@ -10,6 +10,15 @@
 - A persistent RGB interface theme that cycles rainbow gradients around the
   main shell, desktop-window edges, falling Bits, and themed scrollbars
 
+- Online's View menu and Control Panel use expandable theme families with
+  subthemes and variants. For example, **macOS > Aqua > Graphite** or
+  **Windows > Aero Glass > Vista**. The selected path is shown on the picker;
+  menus support keyboard navigation and Escape, scroll within a bounded panel,
+  and mark experimental layouts. Existing theme/variant preferences are unchanged.
+  Other public pages retain their native theme and variant dropdowns.
+  Run `node scripts/theme-picker-browser.mjs --root .site-build` to verify
+  desktop/mobile selection, synchronization, persistence, and accessibility.
+
 - Fifty-five persistent full-interface themes, each with its own fixed accent,
   background, window treatment, typography, and scrollbar. These include
   Default, Aurora, Cozy Blossom, Mica, Fluent, Midnight OLED, macOS, Terminal,
@@ -38,7 +47,8 @@
   Aero Glass includes **Classic** (the unchanged existing look), **Windows 7**
   (sky-blue glass and brighter desktop light), and **Vista** (smokier glass with
   green-blue aurora accents), plus **Graphite**, **Rose**, and **Frost**.
-  Select Aero Glass, then use **Variant** in View or Settings.
+  On Online, expand **Windows > Aero Glass** in View or Settings and choose a variant.
+  Other public pages expose the same choices in their **Variant** dropdown.
   All five alternate variants offer dark/light palettes, persist across shared
   public pages, and use original CSS gradients rather than bundled Windows
   wallpapers or artwork. Their stylesheet loads only while Aero Glass is active;
@@ -49,14 +59,37 @@
 - Experimental layout themes that restyle the whole interface rather than just
   its colors: Windows 10, Windows 11, Windows 8 (Metro), Termius, YouTube
   (BitsTube), YouTube Music, Bits 365, Google, Browser, and Legacy BIOS. They
-  are grouped under EXPERIMENTAL LAYOUTS in every
-  theme picker, show a dismissible experimental notice with a one-click way
-  back to the last standard theme, and are skipped by RANDOM THEME. Windows 8,
-  10, and 11 also restyle the BITS OS desktop; the others temporarily switch the
-  desktop to the last standard theme (with a notification) and come back when
-  the desktop is closed. Each layout lives in `layouts/<id>.css` and
-  `layouts/<id>.js` and is only downloaded while that theme is active;
-  `layouts/runtime.js` mounts and unmounts layout chrome
+  are marked **experimental** within Online's theme families and grouped under
+  EXPERIMENTAL LAYOUTS in native dropdowns. They show a dismissible experimental notice with a one-click way
+  back to the last standard theme, and are skipped by RANDOM THEME. All ten
+  retain their selected theme when the main Online interface is minimized
+  (or through the persistent **Open workspace** button):
+  Windows 8 uses Start tiles and an app switcher; Windows 10/11 use Start,
+  pinned app launchers, a running-app taskbar, and floating windows. Browser
+  uses app tabs and a `bits://<app>` address/command bar; Termius uses local
+  sessions and `open <app>` commands (not real SSH). Bits 365 includes recent
+  apps and document-style panels; Google offers app search and workspace
+  panels; BitsTube has category cards and focused viewers. Bits Music offers
+  collections, real Spotify status, and the existing music app/links, not
+  simulated audio playback. Legacy BIOS uses keyboard-friendly setup pages
+  for real site tools, not actual firmware; arrows select apps, Enter opens,
+  and F10 returns to the main site.
+
+  Every workspace includes all available apps, Settings, desktop utilities,
+  and a Main site exit. Ctrl/Cmd+K focuses app search. Open apps keep their
+  original contents and shareable URLs across view/theme switches; tabbed
+  layouts use the existing window controls without dragging/resizing.
+  Desktop-only apps remain desktop-only on narrow screens. Experimental
+  labels remain in place. The workspace script/styles are downloaded only
+  on first entering an experimental desktop, never during normal startup;
+  a visible retry message is shown if loading fails. Run
+  `node scripts/desktop-workspaces-browser.mjs --root .site-build` for
+  desktop/mobile app, utility, command, lifecycle, URL, and accessibility checks.
+
+  Each page layout lives in `shared/styles/layouts/<id>.css`
+  and `shared/scripts/layouts/<id>.js` and is only downloaded while that theme
+  is active; `shared/scripts/layouts/runtime.js` mounts and unmounts layout chrome
+  while `online/scripts/desktop-workspaces.js` manages the native app workspaces.
 
 - A shared COLOR MODE preference (Theme default, Dark, or Light) on the online
   app menu, Settings, `/boot`, and `/professional`. Most themes have a dark and
@@ -97,7 +130,7 @@
   spoofs (Chrome, Firefox, Edge, Edge Legacy, Internet Explorer 6, Safari,
   Opera GX, Netscape Navigator). The Browser layout also moves the BITS OS
   FILE / EDIT / VIEW menu bar into its favorites/bookmarks bar.
-  Each theme remembers its own variant; styles live in `layouts/<id>.css`
+  Each theme remembers its own variant; styles live in `shared/styles/layouts/<id>.css`
 
 - A RANDOM THEME button on the same pages. On `/boot`, the `theme random`,
   `theme dark`, `theme light`, `theme auto`, and `theme variant <name>`

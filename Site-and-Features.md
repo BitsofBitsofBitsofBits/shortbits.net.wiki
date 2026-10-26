@@ -6,7 +6,7 @@
 
 | Path | Page | Source |
 | --- | --- | --- |
-| `/` | Themed boot-menu chooser between the two sites | `index.html`, `chooser.js`, `chooser.css` |
+| `/` | Themed boot-menu chooser between the two sites | `index.html`, `home/scripts/chooser.js`, `home/styles/chooser.css` |
 | `/online/` | The playful internet presence (desktop windows, games, Easter eggs) | `online/index.html` |
 | `/professional/` | Recruiter-facing professional profile | `professional/` |
 
@@ -14,8 +14,11 @@ The chooser can remember a visitor's pick in `localStorage` (`bits-site-choice`)
 and redirect on later visits; `/?choose` always shows the menu, and both sites
 link to it from their footers. Legacy deep links such as `/?window=resume` or
 `/#…` are forwarded to `/online/` with their query and hash intact. Shared
-scripts, styles, and images stay at the site root, so pages in subfolders must
-reference them with root-absolute paths (`/script.js`, `/images/...`).
+assets live in `shared/` or their owning page's `scripts/` and `styles/` folders.
+Pages reference them with root-absolute paths such as
+`/shared/scripts/theme-init.js`, `/online/scripts/script.js`, and `/shared/images/...`.
+Route-entry HTML stays in place so page URLs and basic static serving still work.
+See [Repository layout](https://github.com/BitsofBitsofBitsofBits/shortbits.net/wiki/Repository-Layout).
 
 ## Public features
 
@@ -29,13 +32,13 @@ reference them with root-absolute paths (`/script.js`, `/images/...`).
   shared with `CAREER.SYS`; the hand-written cards in `professional/index.html`
   are only a fallback when Supabase is unreachable. Summary lines starting with
   `•` or `-` render as bullets, and technologies (comma- or double-space-
-  separated) render as tags via `career-format.js`.
+  separated) render as tags via `shared/scripts/career-format.js`.
   Education entries (school, credential, period, and optional bullet details)
   are edited in the same Admin form, stored in `site_resume_education`, and
   shown in both `CAREER.SYS` and the professional Education section.
   Certifications (name, issuer, issue date, credential ID, and an HTTPS
   verification link) use the same pattern through
-  `site_resume_certifications`. `career-data.js` shares one cached loader
+  `site_resume_certifications`. `shared/scripts/career-data.js` shares one cached loader
   between the professional page and its printable résumé.
 
 - A print-ready résumé at `/professional/resume/` built from the same Admin
@@ -44,8 +47,24 @@ reference them with root-absolute paths (`/script.js`, `/images/...`).
   It is also the default `RESUME.PDF` target when no external résumé URL is set.
 
 - Theme-driven, high-contrast, and reduced-motion display profiles
+  - Online's View menu and Control Panel use expandable family menus, then
+    subthemes and variants (for example, macOS > Aqua > Graphite), instead of a
+    single long theme dropdown. Experimental layouts are marked, and saved theme
+    IDs, per-theme variants, random selection, and seasonal availability are preserved.
 
-- Spotify now-playing integration through a Supabase Edge Function
+- The Online profile header uses an optimized WebP copy of the favicon as Caleb's profile picture on the
+  left, with the interactive bit avatar on the right. On smaller screens, both
+  sit above the profile text; the avatar's reactions and Easter eggs remain intact.
+  The high-priority profile image is separate from the unchanged favicon PNG to
+  avoid transferring the full favicon asset for the page's largest-contentful paint.
+  The portrait carries visible credit to **Kay (@galacticcookie)**.
+
+- Spotify now-playing and opt-in YouTube watching presence share the player
+  area. Arrow controls switch sources; playing media takes priority over paused
+  media, then the earlier continuous listening/watching session appears first.
+  YouTube reporting uses a locally installed Chromium extension, starts off by
+  default, and expires within 90 seconds without updates. See the
+  [setup guide](https://github.com/BitsofBitsofBitsofBits/shortbits.net/wiki/YouTube-Presence).
 
 - Cached Discord presence, custom status, and activity through Lanyard
 
@@ -119,7 +138,10 @@ reference them with root-absolute paths (`/script.js`, `/images/...`).
   sessions, and popular windows without cookies, IP addresses,
   fingerprints, user agents, or individual event records
 
-- Terminal-themed 404 recovery and generated production build metadata
+- Terminal-themed 404 recovery with a bounded, theme-colored mix of falling `404`, `4`, and `0` particles
+  behind the recovery panel. Decoration pauses and clears when the page is hidden,
+  and stays off with reduced motion, effects off, high contrast, or forced colors.
+  ShortBit routes do not run the decoration. Production builds include generated metadata.
 
 - Self-hosted source browser with raw-file and archive access
 
